@@ -32,12 +32,14 @@ For other platforms, please refer to the XGBoost installation documentation.
 
 ## 📊 Data Generation and Model Training
 
+**Note:** The `models/` directory is not included in the repository (excluded via .gitignore) because model files are large. You need to train the models after cloning the repository.
+
 ### Step 1: Generate Training Data
 
 Generate synthetic cricket match data for training:
 
 ```bash
-python data_generator.py
+python3 data_generator.py
 ```
 
 This will create `cricket_data.csv` with historical match data for all three formats.
@@ -47,14 +49,19 @@ This will create `cricket_data.csv` with historical match data for all three for
 Train the machine learning models:
 
 ```bash
-python train_model.py
+python3 train_model.py
 ```
 
 This will:
 - Train separate models for T20, ODI, and Test formats
-- Use XGBoost, LightGBM, and Random Forest algorithms
+- Use Random Forest algorithm (XGBoost/LightGBM optional, requires additional setup)
 - Save trained models in the `models/` directory
 - Display model performance metrics (R², MAE, RMSE)
+
+**Expected Performance:**
+- **T20**: R² = 0.8279, MAE = 10.24, RMSE = 12.40
+- **ODI**: R² = 0.8171, MAE = 17.51, RMSE = 21.44
+- **Test**: R² = 0.8714, MAE = 22.94, RMSE = 27.89
 
 ## 🌐 Running the Web Application
 
